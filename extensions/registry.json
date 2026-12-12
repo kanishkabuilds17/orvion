@@ -1,0 +1,311 @@
+{
+  "extensions": [
+    {
+      "name": "get_system_telemetry",
+      "display_name": "System Telemetry",
+      "category": "system",
+      "description": "Collect live CPU, RAM, disk, battery, network, and OS diagnostics for the host workstation.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "requires_confirmation": false,
+      "enabled": true
+    },
+    {
+      "name": "open_application_or_url",
+      "display_name": "Open App / URL",
+      "category": "system",
+      "description": "Open an HTTPS URL in the browser or launch a whitelisted local Windows application (notepad, calc, explorer, code, chrome, msedge).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "URL (e.g. https://github.com), site name (youtube, github, google), or app name (notepad, calc, explorer, code)."
+          }
+        },
+        "required": [
+          "target"
+        ]
+      },
+      "requires_confirmation": true,
+      "enabled": true
+    },
+    {
+      "name": "clipboard_action",
+      "display_name": "Clipboard Bridge",
+      "category": "system",
+      "description": "Read the current Windows clipboard text or copy new text to the clipboard.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "read",
+              "write"
+            ],
+            "description": "Whether to read from or write to the clipboard."
+          },
+          "text": {
+            "type": "string",
+            "description": "Text to copy when action is 'write'."
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "requires_confirmation": false,
+      "enabled": true
+    },
+    {
+      "name": "run_system_command",
+      "display_name": "Command Runner",
+      "category": "system",
+      "description": "Execute a diagnostic or workspace shell command (requires operator approval when confirmation gate is active).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "Shell command to execute inside the ORVION workspace."
+          }
+        },
+        "required": [
+          "command"
+        ]
+      },
+      "requires_confirmation": true,
+      "enabled": true
+    },
+    {
+      "name": "web_search",
+      "display_name": "Web Search",
+      "category": "research",
+      "description": "Search the live web using DuckDuckGo and return top results with titles, URLs, and snippets.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query string."
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "Maximum results to return (default 5)."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "requires_confirmation": false,
+      "enabled": true
+    },
+    {
+      "name": "fetch_webpage",
+      "display_name": "Webpage Reader",
+      "category": "research",
+      "description": "Fetch a webpage URL and extract clean readable text content.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "HTTP or HTTPS URL to fetch."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "requires_confirmation": false,
+      "enabled": true
+    },
+    {
+      "name": "youtube_transcript",
+      "display_name": "YouTube Briefing",
+      "category": "research",
+      "description": "Fetch a YouTube video's transcript and extract key spoken highlights.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url_or_id": {
+            "type": "string",
+            "description": "YouTube video URL or 11-character video ID."
+          }
+        },
+        "required": [
+          "url_or_id"
+        ]
+      },
+      "requires_confirmation": false,
+      "enabled": true
+    },
+    {
+      "name": "capture_screen",
+      "display_name": "Screen Capture",
+      "category": "vision",
+      "description": "Capture a live screenshot of the Windows desktop and save it as a workspace artifact.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "requires_confirmation": false,
+      "enabled": true
+    },
+    {
+      "name": "analyze_image",
+      "display_name": "Vision Analyzer",
+      "category": "vision",
+      "description": "Inspect a captured screenshot, webcam frame, or uploaded image using Multimodal AI or local visual telemetry.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "image_path": {
+            "type": "string",
+            "description": "Optional path or artifact URL under workspace_outputs/."
+          },
+          "image_data_url": {
+            "type": "string",
+            "description": "Optional base64 data URL (data:image/...;base64,...)."
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Question or inspection goal for the image."
+          }
+        },
+        "required": []
+      },
+      "requires_confirmation": false,
+      "enabled": true
+    },
+    {
+      "name": "generate_presentation",
+      "display_name": "Presentation Forge",
+      "category": "creator",
+      "description": "Generate a styled 16:9 PowerPoint (.pptx) presentation deck on any topic.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "Presentation topic or title."
+          },
+          "slide_count": {
+            "type": "integer",
+            "description": "Target total slide count (4 to 10, default 6)."
+          }
+        },
+        "required": [
+          "topic"
+        ]
+      },
+      "requires_confirmation": false,
+      "enabled": true
+    },
+    {
+      "name": "generate_code_artifact",
+      "display_name": "Code Forge",
+      "category": "creator",
+      "description": "Generate a clean source code file (.py, .ts, .html, .json, .md) and save it to workspace outputs.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "What the code should do."
+          },
+          "language": {
+            "type": "string",
+            "description": "Target language: python, typescript, html, json, or markdown."
+          }
+        },
+        "required": [
+          "prompt"
+        ]
+      },
+      "requires_confirmation": false,
+      "enabled": true
+    },
+    {
+      "name": "generate_image",
+      "display_name": "Visual Forge",
+      "category": "creator",
+      "description": "Generate an image with Gemini Nano Banana 2.1 (when Gemini API key is configured) or an offline volumetric schematic PNG.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "Visual description to generate."
+          }
+        },
+        "required": [
+          "prompt"
+        ]
+      },
+      "requires_confirmation": false,
+      "enabled": true
+    },
+    {
+      "name": "remember_fact",
+      "display_name": "Memory Writer",
+      "category": "memory",
+      "description": "Store an important user preference, project detail, or fact in ORVION's persistent SQLite memory.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "fact": {
+            "type": "string",
+            "description": "The information to remember."
+          },
+          "category": {
+            "type": "string",
+            "description": "Category tag (e.g. preference, project, identity, general)."
+          }
+        },
+        "required": [
+          "fact"
+        ]
+      },
+      "requires_confirmation": false,
+      "enabled": true
+    },
+    {
+      "name": "recall_memories",
+      "display_name": "Memory Recall",
+      "category": "memory",
+      "description": "Search ORVION's persistent SQLite memory for stored facts and user preferences.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Optional search filter; leave empty for recent memories."
+          }
+        },
+        "required": []
+      },
+      "requires_confirmation": false,
+      "enabled": true
+    },
+    {
+      "name": "list_artifacts",
+      "display_name": "Artifact Index",
+      "category": "memory",
+      "description": "List all presentations, screenshots, code files, and generated images in ORVION workspace outputs.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "requires_confirmation": false,
+      "enabled": true
+    }
+  ]
+}
