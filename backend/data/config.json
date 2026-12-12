@@ -1,0 +1,14 @@
+{
+  "provider": "auto",
+  "gemini_api_key": "",
+  "gemini_model": "gemini-4-hydrogen",
+  "openai_api_key": "",
+  "openai_base_url": "https://api.openai.com/v1",
+  "openai_model": "gpt-4o-mini",
+  "ollama_base_url": "http://localhost:11434/v1",
+  "ollama_model": "llama3.2",
+  "tts_engine": "edge",
+  "tts_voice": "en-GB-RyanNeural",
+  "require_confirmation_for_os": true,
+  "user_name": "Sir"
+}
